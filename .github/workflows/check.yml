@@ -9,11 +9,10 @@ jobs:
       - name: Get the code
         uses: actions/checkout@v4
 
-      - name: Check that index.html exists
-        run: |
-          if [ -f index.html ]; then
-            echo "✅ index.html found!"
-          else
-            echo "❌ index.html missing!"
-            exit 1
-          fi
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Run HTMLHint
+        run: npx htmlhint index.html
